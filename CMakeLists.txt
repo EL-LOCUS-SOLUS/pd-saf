@@ -151,8 +151,10 @@ file(GLOB ENCODER_SRC "${saf_SOURCE_DIR}/../examples/src/ambi_enc/*.c")
 pd_add_external(saf.encoder~ "${CMAKE_CURRENT_SOURCE_DIR}/Sources/encoder~.c;${ENCODER_SRC}" LINK_LIBRARIES saf)
 
 # ─────────────────────────────────────
+find_package(Threads REQUIRED)
 file(GLOB PANNER_SRC "${saf_SOURCE_DIR}/../examples/src/panner/*.c")
-pd_add_external(saf.panner~ "${CMAKE_CURRENT_SOURCE_DIR}/Sources/panner~.c;${PANNER_SRC}" LINK_LIBRARIES saf)
+pd_add_external(saf.panner~ "${CMAKE_CURRENT_SOURCE_DIR}/Sources/panner~.c;${PANNER_SRC}"
+                LINK_LIBRARIES saf Threads::Threads)
 
 # ─────────────────────────────────────
 file(GLOB ROOMSIM_TILDE_SOURCE "${saf_SOURCE_DIR}/../examples/src/ambi_roomsim/*.c")
